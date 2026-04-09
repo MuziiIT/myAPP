@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <style>
+        #message-box{
+            margin-top: 15px;
+            text-align: center;
+
+        }
+        .success{color: green;}
+        .error{color: red;}
+    </style>
+</head>
+<body>
+     <div class="container">
+        <h1>Register</h1>
+
+        <form id="registerForm">
+            <label for="username">username</label>
+            <input type=" text" id="username" placeholder="Enter username" ><br>
+
+            <label for="email">Email</label>
+            <input type="email"  id="email" placeholder="Enter email" ><br>
+
+            <label for="password">password</label>
+            <input type="password" id="password" placeholder="password">
+            <button type="submit">submit</button><br><br>
+        </form>
+
+        <div id="message-box"></div>
+
+     </div>
+
+
+
+     <script>
+
+        const form = document.getElementById('registerForm');
+        const messagebox = document.getElementById('message-box');
+
+        form.addEventListener('Submit' , async function(event){
+            event.preventDefault();
+
+            const userData = {
+                username : document.getElementById('username').value,
+                email : document.getElementById('email').value,
+                password : document.getElementById('password').value
+            };
+
+            try {
+
+                const response = await fetch('http://localhost:5000/api/register',
+                    {
+                        method: 'POST',
+                        headers : {'Content-Type': 'application/json'},
+                        body: JSON.stringify(userData)
+                    });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    messagebox.innerHTML = result.message;
+                    messagebox.className = 'successs';
+                    form.reset()
+                }
+
+                else{
+                    messagebox.innerHTML = `Error: ${result.error}`;
+                    messagebox.className = 'error' ;
+                }}
+
+            catch (error){
+                messagebox.innerHTML = 'failed to connect'
+                messagebox.className = 'error' ;
+                }
+        });
+
+     </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,4 @@
+venv/
+.env
+ServiceAccountKey.json
+_pycache_/
